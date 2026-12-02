@@ -180,7 +180,7 @@ const grouped = order.map((klass) => ({ klass, rows: docsPages.filter((row) => r
       {[
         { figure: `${number(headline.constructs.audited)} constructs, ${number(headline.constructs.compiles)} compiling`, source: 'tools/constructs.json', cross: 'README.md counter block, COMPILED.md audit table' },
         { figure: `${number(headline.facades.classified)} of ${number(headline.facades.total)} facades classified`, source: 'the vendored Illuminate/Support/Facades directory (Laravel 13)', cross: 'the facade census completeness check' },
-        { figure: `${number(headline.corpus.identical)}/${number(headline.corpus.cases)} Blade cases byte-identical`, source: 'the recorded oracle run against PHP 8.3.30', cross: 'declared counter block in README.md' },
+        { figure: `${number(headline.corpus.identical)}/${number(headline.corpus.cases)} Blade cases byte-identical`, source: 'the recorded oracle run against PHP 8.3.30', cross: 'the declared corpus count in README.md or the MAP.md test-counts row' },
         { figure: `${number(headline.docs.pages)} docs pages with a verdict`, source: 'MAP.md section C', cross: 'README.md docs counter' },
         { figure: `${number(features.length)} feature-map rows`, source: 'MAP.md section 5', cross: 'the §5 area tables, counted line by line' },
         { figure: `${number(playbook.counts.ledger)} ledger rows, ${number(playbook.counts.corrections)} corrections`, source: 'notes/PLAYBOOK.local.md (working-tree note, not in the repository)', cross: `an independent scan of the G.3 section (all ${number(playbook.counts.ledger)} rows)` },

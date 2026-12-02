@@ -196,10 +196,23 @@ const readmeBlock = readmeLines.slice(
   readmeLines.indexOf('<!-- readme-counts:end -->'),
 ).join('\n');
 
+// The counter block wording changed in the 0.5.2 sweep ("55 cases in manifest"),
+// so the byte-identical pair is read from the block when it is there and from
+// MAP.md's "Test counts" row otherwise - that row only, because MAP.md also
+// mentions older corpus counts in its history bullets. A check below ties the
+// pair to the case manifest.
+const testCountsRow = (read('MAP.md').match(/^\|\s*Test counts\s*\|.*$/m) || [''])[0];
+
+// The manifest is the file the corpus actually runs, so the published pair is
+// tied to it: MAP.md and README.md can both go stale, the manifest cannot.
+const corpusManifest = JSON.parse(read('compiler/tests/corpus/cases.json'));
+const corpusCases = Array.isArray(corpusManifest) ? corpusManifest.length : (corpusManifest.cases?.length ?? null);
+
 const declared = {
   constructs: (readmeBlock.match(/constructs\s+(\d+) compile[^\d]+(\d+) fail loud[^\d]+(\d+) documented\s+\((\d+) audited\)/) || []).slice(1).map(Number),
   facades: (readmeBlock.match(/facades\s+(\d+)\/(\d+) classified/) || []).slice(1).map(Number),
-  corpus: (readmeBlock.match(/blade corpus\s+(\d+)\/(\d+) byte-identical/) || []).slice(1).map(Number),
+  corpus: ((readmeBlock.match(/blade corpus\s+(\d+)\/(\d+) byte-identical/) ||
+    testCountsRow.match(/corpus\s+(\d+)\/(\d+)/)) || []).slice(1).map(Number),
   docs: (readmeBlock.match(/docs\s+(\d+)\/(\d+) pages with a verdict/) || []).slice(1).map(Number),
 };
 const declaredCounts = {
@@ -711,6 +724,11 @@ const checks = [
       declaredCounts.constructs.documented === constructTotals.documented &&
       declaredCounts.constructs.audited === constructTotals.audited,
     detail: `constructs.json ${constructTotals.compiles}/${constructTotals.failsLoud}/${constructTotals.documented} of ${constructTotals.audited}, README ${JSON.stringify(declaredCounts.constructs)}`,
+  },
+  {
+    name: 'the declared corpus pair names every case in the manifest',
+    ok: !!declaredCounts.corpus && declaredCounts.corpus.cases === corpusCases,
+    detail: `declared ${JSON.stringify(declaredCounts.corpus)}, manifest ${corpusCases} cases`,
   },
   {
     name: 'the audit table carries every construct, with the same verdict',
