@@ -31,16 +31,16 @@ jobs:
           npx laravel-workers build --no-cache 2>&1 | tee edge-build.log
       - name: Verdict
         if: always()
-        uses: arfoux/laravel-workers/action/verdict@v1`;
+        uses: arfoux/laravel-workers/action/verdict@v0.5.2`;
 
 const reusable = `jobs:
   check:
-    uses: arfoux/laravel-workers/.github/workflows/app-check.yml@v1
+    uses: arfoux/laravel-workers/.github/workflows/app-check.yml@v0.5.2
     permissions: { contents: read, pull-requests: write, issues: write }
 
   ship:
     if: github.ref == 'refs/heads/main'
-    uses: arfoux/laravel-workers/.github/workflows/app-deploy.yml@v1
+    uses: arfoux/laravel-workers/.github/workflows/app-deploy.yml@v0.5.2
     secrets: inherit
     with:
       app-url: https://my-app.example.workers.dev`;
@@ -124,9 +124,9 @@ const verdict = [
 
   <h2 id="pinning">Pin the action</h2>
   <p>
-    Pin <code>@v1</code> — a moving major tag updated on release — or pin a full commit sha when you
-    want the reporter to be unable to change under you between runs. The workflows and the action
-    are published together with the npm package, so <code>@v1</code> always matches a released
-    <code>{site.name}</code>.
+    Pin the exact release tag — <code>@v{site.version}</code> today — or pin a full commit sha when
+    you want the reporter to be unable to change under you between runs. Published refs are exact
+    tags, not a moving major: the workflows and the action are published together with the npm
+    package, so an exact tag always matches a released <code>{site.name}</code>.
   </p>
 </Docs>

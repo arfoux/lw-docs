@@ -1,29 +1,29 @@
 {
- "generatedAt": "2026-11-24T22:49:48.558Z",
+ "generatedAt": "2026-12-02T16:32:03.762Z",
  "generator": "scripts/extract-lw.mjs",
  "auditedRepo": {
   "name": "arfoux/laravel-workers",
   "path": "../laravel-workers",
-  "head": "89aeb291579623982d7c739f5b5a77bfd2cafd73",
-  "dirtyFiles": 0,
-  "version": "0.5.1",
+  "head": "7c37108bfb29d2635f4383e4d68e3facfa6d73ae",
+  "dirtyFiles": 7,
+  "version": "0.5.2",
   "files": [
    {
     "path": "README.md",
-    "sha256": "149b27cd2ca8f6f4",
-    "bytes": 12708,
+    "sha256": "9e421a1036c325a3",
+    "bytes": 13196,
     "tracked": true
    },
    {
     "path": "MAP.md",
-    "sha256": "d77bf728029da918",
-    "bytes": 141889,
+    "sha256": "376f9d9c6010f04d",
+    "bytes": 142168,
     "tracked": true
    },
    {
     "path": "COMPILED.md",
-    "sha256": "d592c6a3ced54799",
-    "bytes": 128895,
+    "sha256": "c7c9e9b843d4c542",
+    "bytes": 129025,
     "tracked": true
    },
    {
@@ -34,14 +34,14 @@
    },
    {
     "path": "package.json",
-    "sha256": "aa3f738ae69a4e9e",
-    "bytes": 3435,
+    "sha256": "6a5cad87c33df5ff",
+    "bytes": 3448,
     "tracked": true
    },
    {
     "path": "notes/PLAYBOOK.local.md",
-    "sha256": "2b5d9ce6cc43b944",
-    "bytes": 572770,
+    "sha256": "fa5cd6f63e23c19c",
+    "bytes": 659855,
     "tracked": false
    },
    {
@@ -3967,7 +3967,9 @@
    "version": null,
    "qualifier": null,
    "summary": "Google Analytics 4 Data API (runReport).",
-   "routes": []
+   "routes": [
+    "/analytics"
+   ]
   },
   {
    "slug": "apple-signin",
@@ -3975,7 +3977,9 @@
    "version": null,
    "qualifier": "AppleSocialite",
    "summary": "the CALLBACK half, handling Apple's response_mode=form_post redirect.",
-   "routes": []
+   "routes": [
+    "/auth/apple/callback"
+   ]
   },
   {
    "slug": "auth0",
@@ -4041,7 +4045,9 @@
    "version": null,
    "qualifier": "POST /pdf/generate",
    "summary": "Parity target: PDF::loadHtml($html)->setPaper($size, $orientation)->output() (barryvdh/laravel-dompdf), the PHP bundle (Dompdf + CPDF renderer + its bundled TTF font stack) turns an HTML string into PDF bytes entirely in-process, reading local CSS/font/float/box-model semantics.",
-   "routes": []
+   "routes": [
+    "/pdf/generate"
+   ]
   },
   {
    "slug": "echo",
@@ -4087,7 +4093,9 @@
    "version": null,
    "qualifier": null,
    "summary": "spatie/laravel-flare reports exceptions and log messages to the Flare error-tracking SaaS. On the classic path the PHP Flare client POSTs a JSON payload to: POST https://flareapp.io/api/report",
-   "routes": []
+   "routes": [
+    "/flare/report"
+   ]
   },
   {
    "slug": "fortify-confirmation",
@@ -4139,7 +4147,10 @@
    "version": null,
    "qualifier": null,
    "summary": "Laravel Horizon exposes per-queue job metrics (completed / failed / pending) on a dashboard",
-   "routes": []
+   "routes": [
+    "/horizon/metrics",
+    "/horizon/record"
+   ]
   },
   {
    "slug": "inertia",
@@ -4175,7 +4186,7 @@
    "upstream": "laravel/socialite",
    "version": "5.31.0",
    "qualifier": null,
-   "summary": "the REDIRECT half: build the provider authorize URL, remember the state, and 302 the browser there.",
+   "summary": "the REDIRECT half: build the provider authorize URL, plant the state cookie, and 302 the browser there.",
    "routes": [
     "/auth/{provider}/redirect"
    ]
@@ -4234,7 +4245,9 @@
    "version": null,
    "qualifier": null,
    "summary": "notification handling (Snap/VT-Web \"HTTP notification\").",
-   "routes": []
+   "routes": [
+    "/midtrans/webhook"
+   ]
   },
   {
    "slug": "mollie-webhook",
@@ -4250,7 +4263,10 @@
    "version": "4",
    "qualifier": null,
    "summary": "Where Laravel resolves the current tenant once per request through the FindTenant / NeedsTenant middleware (a D1 lookup that later middleware and app code reach via tenancy()->current()), this handler does the same per-request D1 lookup and returns the booted context directly",
-   "routes": []
+   "routes": [
+    "/tenants",
+    "/tenants/{tenantKey}"
+   ]
   },
   {
    "slug": "onesignal-notification",
@@ -4561,7 +4577,9 @@
    "version": null,
    "qualifier": null,
    "summary": "The package sends a welcome notification to a freshly-registered user through whatever mail/notification driver Laravel is configured with",
-   "routes": []
+   "routes": [
+    "/welcome-notify"
+   ]
   },
   {
    "slug": "xendit-webhook",
@@ -4569,7 +4587,9 @@
    "version": null,
    "qualifier": "payment callback",
    "summary": "Route seam: registry.json → \"ports\": { \"/xendit/webhook\": \"xendit-webhook\" }",
-   "routes": []
+   "routes": [
+    "/xendit/webhook"
+   ]
   }
  ],
  "portDoc": {
@@ -4767,18 +4787,108 @@
      "localization"
     ],
     "secret": "no secret, plain Wrangler vars LOCALES, DEFAULT_LOCALE, HIDE_DEFAULT_LOCALE_IN_URL"
+   },
+   {
+    "slugs": [
+     "analytics"
+    ],
+    "secret": "GA4_PROPERTY_ID, GA4_SERVICE_ACCOUNT_JSON (JWT minted from the service account)"
+   },
+   {
+    "slugs": [
+     "apple-signin"
+    ],
+    "secret": "APPLE_TEAM_ID, APPLE_CLIENT_ID, APPLE_P8_PRIVATE_KEY; optional APPLE_KEY_ID, APPLE_REDIRECT_URI"
+   },
+   {
+    "slugs": [
+     "dompdf"
+    ],
+    "secret": "PDF_API_KEY; optional PDF_PROVIDER (docraptor or cf-browser-rendering), CF_ACCOUNT_ID (required for cf-browser-rendering)"
+   },
+   {
+    "slugs": [
+     "echo"
+    ],
+    "secret": "BROADCAST_KEY/BROADCAST_SECRET, or provider keys REVERB_KEY/REVERB_SECRET, PUSHER_KEY/PUSHER_SECRET; D1 channel_memberships, personal_access_tokens"
+   },
+   {
+    "slugs": [
+     "flare"
+    ],
+    "secret": "FLARE_KEY, FLARE_PROJECT_KEY"
+   },
+   {
+    "slugs": [
+     "horizon-metrics"
+    ],
+    "secret": "no secret, D1 job_metrics (via ensureSchema)"
+   },
+   {
+    "slugs": [
+     "midtrans-webhook"
+    ],
+    "secret": "MIDTRANS_SERVER_KEY; D1 transactions (via ensureSchema)"
+   },
+   {
+    "slugs": [
+     "mollie-webhook"
+    ],
+    "secret": "MOLLIE_API_KEY (required); optional MOLLIE_WEBHOOK_SECRET, a legacy unsigned webhook is still accepted; D1 mollie_payments (via ensureSchema)"
+   },
+   {
+    "slugs": [
+     "multitenancy"
+    ],
+    "secret": "no secret, D1 tenants (via ensureSchema)"
+   },
+   {
+    "slugs": [
+     "welcome-notification"
+    ],
+    "secret": "MAILGUN_DOMAIN + MAILGUN_SECRET, or POSTMARK_TOKEN; optional MAIL_PROVIDER"
+   },
+   {
+    "slugs": [
+     "xendit-webhook"
+    ],
+    "secret": "XENDIT_CALLBACK_TOKEN; D1 invoices (via ensureSchema)"
+   },
+   {
+    "slugs": [
+     "csp-middleware"
+    ],
+    "secret": "no secret, Wrangler var CSP_POLICY or ctx.body.policy"
+   },
+   {
+    "slugs": [
+     "honeypot-middleware"
+    ],
+    "secret": "no secret, optional Wrangler var HONEYPOT_MIN_DELTA_MS"
+   },
+   {
+    "slugs": [
+     "response-cache"
+    ],
+    "secret": "no secret, uses the request's ctx.db (D1)"
+   },
+   {
+    "slugs": [
+     "inertia"
+    ],
+    "secret": "no secret, optional Wrangler vars APP_VERSION / INERTIA_VERSION"
    }
   ],
   "seams": [
    {
     "slug": "ai-sdk",
     "routes": "POST /ai/chat",
-    "note": "Non-streaming generate() only, the SSE stream is a runtime gap (no ReadableStream body contract). Tools dispatch via env.ai_tool_runners."
+    "note": "Non-streaming generate() only, the SSE handler is not ported. The runtime now accepts ReadableStream bodies (kernel/router.mjs:551-565, tools/tests/packages-streaming-runtime.test.mjs), so the remaining gap is port implementation, not a transport contract. Tools dispatch via env.ai_tool_runners."
    },
    {
     "slug": "mcp",
     "routes": "POST /mcp",
-    "note": "JSON-RPC 2.0 (initialize / tools/list / tools/call / prompts/list). STDIO + SSE transports refused, a Worker has no child process and no stream body yet."
+    "note": "JSON-RPC 2.0 (initialize / tools/list / tools/call / prompts/list). STDIO needs a child process (unavailable in a Worker); the SSE handler is not ported even though ReadableStream bodies are supported."
    },
    {
     "slug": "pulse",
@@ -4848,12 +4958,57 @@
    {
     "slug": "auth0",
     "routes": "POST /auth/auth0/callback",
-    "note": "Stops at the authorization_code token exchange; compose with firebase-php-jwt for offline id_token verify."
+    "note": "Stops at the authorization_code token exchange; when the caller sends state, it is verified against the oauth_state cookie before any fetch, otherwise CSRF validation belongs to the caller. Compose with firebase-php-jwt for offline id_token verify."
    },
    {
     "slug": "glide",
     "routes": "GET /img/{path}",
     "note": "Transform delegated to Cloudflare Image Resizing (/cdn-cgi/image), no GD/Imagick. w is required (422 without it)."
+   },
+   {
+    "slug": "analytics",
+    "routes": "GET /analytics",
+    "note": "spatie/laravel-analytics run-report over the GA4 Data API; a Google service account mints the Bearer token. Query-driven (metrics, dimensions, dateRange), not the Laravel dashboard UI."
+   },
+   {
+    "slug": "apple-signin",
+    "routes": "POST /auth/apple/callback",
+    "note": "Socialite Apple form_post callback: the one-time code is exchanged at Apple's token endpoint; the identity comes from that exchange. The posted state is checked against the oauth_state cookie before any fetch (401 on mismatch)."
+   },
+   {
+    "slug": "dompdf",
+    "routes": "POST /pdf/generate",
+    "note": "Substitution, not 1:1, an external renderer returns the PDF bytes base64; there is no PHP Dompdf engine at the edge."
+   },
+   {
+    "slug": "flare",
+    "routes": "POST /flare/report",
+    "note": "Flare report transport; a caller-supplied stacktrace replaces PHP's local capture."
+   },
+   {
+    "slug": "horizon-metrics",
+    "routes": "GET /horizon/metrics, POST /horizon/record",
+    "note": "D1 job_metrics per-queue aggregation and a JSON dashboard in place of Horizon's Redis UI."
+   },
+   {
+    "slug": "midtrans-webhook",
+    "routes": "POST /midtrans/webhook",
+    "note": "Provider-called: the signature_key body field is checked against MIDTRANS_SERVER_KEY; D1 transactions is keyed by order_id so a provider retry is idempotent."
+   },
+   {
+    "slug": "multitenancy",
+    "routes": "POST /tenants, GET",
+    "note": "POST /tenants/{tenantKey}"
+   },
+   {
+    "slug": "welcome-notification",
+    "routes": "POST /welcome-notify",
+    "note": "Thin router over mailgun-mail / postmark-mail; no SMTP at the edge."
+   },
+   {
+    "slug": "xendit-webhook",
+    "routes": "POST /xendit/webhook",
+    "note": "Provider-called: x-callback-token is verified in constant time before the D1 invoices write."
    },
    {
     "slug": "localization",
@@ -5157,11 +5312,7 @@
    "module": "response.mjs",
    "kind": "class",
    "items": [
-    "html",
-    "json",
-    "notFound",
-    "redirect",
-    "text"
+    "html"
    ]
   },
   {
@@ -5423,6 +5574,11 @@
    "detail": "constructs.json 54/57/7 of 118, README {\"compiles\":54,\"failsLoud\":57,\"documented\":7,\"audited\":118}"
   },
   {
+   "name": "the declared corpus pair names every case in the manifest",
+   "ok": true,
+   "detail": "declared {\"identical\":55,\"cases\":55}, manifest 55 cases"
+  },
+  {
    "name": "the audit table carries every construct, with the same verdict",
    "ok": true,
    "detail": "118 audit rows, 118 constructs, 0 missing, 0 verdict disagreements"
@@ -5495,7 +5651,7 @@
   {
    "name": "every registry port slug has a module file, and every module is reachable from the registry",
    "ok": true,
-   "detail": "63 modules, 47 slugs in registry.example.json"
+   "detail": "63 modules, 56 slugs in registry.example.json"
   },
   {
    "name": "every port module states what it replaces (an upstream and a summary)",
@@ -5505,12 +5661,12 @@
   {
    "name": "every slug docs/PACKAGE-PORTS.md names is a module on disk",
    "ok": true,
-   "detail": "32 secret rows, 18 seam rows, 0 unknown slugs"
+   "detail": "47 secret rows, 27 seam rows, 0 unknown slugs"
   },
   {
    "name": "every Laravel surface row points at a kernel module that exists",
    "ok": true,
-   "detail": "28 surfaces, 121 named members"
+   "detail": "28 surfaces, 117 named members"
   },
   {
    "name": "the package fleet reads whole: every cluster row is in the source table",

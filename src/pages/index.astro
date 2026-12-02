@@ -177,7 +177,7 @@ const ci = `- name: Edge build (--strict)
     npx laravel-workers build --no-cache 2>&1 | tee edge-build.log
 - name: Verdict
   if: always()
-  uses: arfoux/laravel-workers/action/verdict@v1`;
+  uses: arfoux/laravel-workers/action/verdict@v0.5.2`;
 
 const readme = [
   { t: '$ npx laravel-workers build --strict', tone: 'p' },
