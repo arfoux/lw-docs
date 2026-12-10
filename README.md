@@ -21,11 +21,11 @@ is which.
 ## What is extracted, and what is written
 
 `scripts/extract-lw.mjs` reads the audited repository, cross-checks its own figures against each
-other (15 checks), and writes `src/data/report.json`. `scripts/verify-lw.mjs` re-extracts into a
+other, and writes `src/data/report.json`. `scripts/verify-lw.mjs` re-extracts into a
 temp file and fails on drift.
 
 The prose — the landing, the documentation pages — is written by hand, and `scripts/check-site.mjs`
-keeps it structurally honest after `astro build` (16 checks): every documentation page is in the
+keeps it structurally honest after `astro build`: every documentation page is in the
 navigation and every navigation entry is built, every internal link resolves, no page ships a
 literal backtick, a double-escaped ampersand or an unescaped template placeholder, every page has
 exactly one `h1`, a title and a description, every image has alt text, and the audit pages all

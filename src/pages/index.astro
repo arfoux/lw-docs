@@ -7,15 +7,15 @@ import Glyph from '../components/Glyph.astro';
 import Mark from '../components/Mark.astro';
 import Code from '../components/Code.astro';
 import Term from '../components/Term.astro';
-import { packages, ports, number } from '../lib/report.js';
+import { packages, ports, number, headline } from '../lib/report.js';
 import { site, paths } from '../data/site.js';
 
 const proof = [
-  { value: 'p95 ≤ 5 ms', label: 'compiled handler CPU budget' },
+  { value: '5 / 41 ms', label: 'page-like kernel load, CPU p50 / p95' },
   { value: '0', label: 'PHP processes at request time' },
-  { value: '55/55', label: 'Blade corpus byte-identical vs PHP 8.3' },
-  { value: '118', label: 'constructs audited, one verdict each' },
-  { value: '105/105', label: 'Laravel docs pages mapped to a verdict' },
+  { value: `${headline.corpus.identical}/${headline.corpus.cases}`, label: 'Blade corpus byte-identical vs PHP 8.3' },
+  { value: `${headline.constructs.audited}`, label: 'constructs audited, one verdict each' },
+  { value: `${headline.docs.pages}/${headline.docs.pages}`, label: 'Laravel docs pages mapped to a verdict' },
   { value: '5', label: 'Laravel boots per full build, not per request' },
 ];
 
@@ -77,7 +77,7 @@ const tiers = [
   },
   {
     name: 'compiled',
-    value: 'p95 ≤ 5 ms',
+    value: '5 / 41 ms',
     body: 'Router → middleware → controller → D1, as JavaScript. Sessions, CSRF, validation and Eloquent on the Workers kernel.',
   },
   {
@@ -152,7 +152,7 @@ const faq = [
   },
   {
     q: 'How do I know the numbers on this page are true?',
-    a: 'The audit section is generated from the repository itself: 118 constructs with a verdict, 47 of which compile, and all 105 Laravel documentation pages mapped. Every figure carries the file and commit it came from, and the build fails when the source moves.',
+    a: `The audit section is generated from the repository itself: ${headline.constructs.audited} constructs with a verdict, ${headline.constructs.compiles} of which compile, and all ${headline.docs.pages} Laravel documentation pages mapped. Every figure carries the file and commit it came from, and the build fails when the source moves.`,
   },
 ];
 
@@ -237,7 +237,7 @@ const verdictSample = [
 
           <div class="lhero__actions">
             <a class="button button--primary" href={paths.docs}>Read the docs <span aria-hidden="true">→</span></a>
-            <a class="button" href={paths.audit}>Audit the 118 constructs</a>
+            <a class="button" href={paths.audit}>Audit the {headline.constructs.audited} constructs</a>
             <a class="button" href={site.repo} rel="external"><Mark name="github" size={16} /> GitHub</a>
             <a class="button" href={site.npm} rel="external"><Mark name="npm" size={16} /> npm</a>
           </div>
@@ -492,7 +492,7 @@ const verdictSample = [
           <p>
             The supported surface is a contract, not a best effort. Every construct in the audit has
             one of three verdicts — compiles, fails loud, documented — and the compatibility page
-            lists all 118 plus all 105 Laravel documentation pages.
+            lists all {headline.constructs.audited} plus all {headline.docs.pages} Laravel documentation pages.
           </p>
         </div>
 
@@ -660,7 +660,7 @@ const verdictSample = [
                 <tr><th scope="col">limit</th><th scope="col">free plan</th><th scope="col">what it means</th></tr>
               </thead>
               <tbody>
-                <tr><th scope="row" class="mono">CPU per request</th><td class="mono">10 ms</td><td>the compiled handler budget is p95 ≤ 5 ms; the platform enforces softly at ~2 s</td></tr>
+                <tr><th scope="row" class="mono">CPU per request</th><td class="mono">10 ms</td><td>the measured page-like load is p50 5 ms / p95 41 ms; the p95 tail is over this budget, and the platform enforces softly at ~2 s</td></tr>
                 <tr><th scope="row" class="mono">requests</th><td class="mono">100k / day</td><td>static assets do not count as invocations</td></tr>
                 <tr><th scope="row" class="mono">subrequests</th><td class="mono">50 / request</td><td>eager loading exists for a reason</td></tr>
                 <tr><th scope="row" class="mono">D1 writes</th><td class="mono">100k / day</td><td>cookie sessions write zero rows; throttle only what needs it</td></tr>
@@ -680,13 +680,13 @@ const verdictSample = [
             <div class="panel">
               <h3>Local-only stays local</h3>
               <p class="small muted" style="margin: 0.3rem 0 0">
-                Artisan, Dusk, Telescope, Sail, Horizon dashboards: 26 of the 105 documentation pages
+                Artisan, Dusk, Telescope, Sail, Horizon dashboards: {headline.docs['not-applicable']} of the {headline.docs.pages} documentation pages
                 are not part of a deployed app at all. The coverage page says which, and why.
               </p>
             </div>
             <p class="small muted">
               <a href="/docs/limits/">The limits page →</a> ·
-              <a href="/audit/coverage/">The 105-page coverage table →</a>
+              <a href="/audit/coverage/">The {headline.docs.pages}-page coverage table →</a>
             </p>
           </div>
         </div>

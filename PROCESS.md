@@ -18,7 +18,7 @@ How this site is built, and what has to be true before a change ships.
 ```mermaid
 flowchart TD
   A[audited repo working tree] --> B[scripts/extract-lw.mjs]
-  B --> C{"15 figure checks"}
+  B --> C{"figure checks"}
   C -->|any false| D[exit non-zero, extraction stops]
   C -->|all true| E[src/data/report.json]
   E --> F[src/lib/report.js] --> G[audit pages]
@@ -48,6 +48,9 @@ The extractor refuses to write its output if any of these is false:
 | MAP coverage index has no blank verdict | a documentation page silently dropped |
 | MAP tally line vs the classes parsed from its own table | the table and the summary printed next to it drifting apart |
 | README docs counter vs MAP row count | the same, from the other direction |
+| README counter block vs the corpus manifest | a declared corpus pair that names a case the manifest does not run |
+| README capability table | the `\| Area \| Today \|` table losing rows or cells |
+| README non-goals list | the `### What it does not do` bullets losing items |
 | the ledger table is read whole (G.3 section scan) | a blank line inside the ledger table truncating it. Not hypothetical: the table is interrupted by one blank line, and the parser used to publish 15 of its 19 rows |
 | every ledger status is a known token (OPEN / DONE / TOLAK) | a shifted column making a status unreadable or invented |
 | one feature-map row per area | a feature area that lost its rows in parsing |
@@ -56,6 +59,12 @@ The extractor refuses to write its output if any of these is false:
 | the verdict badge and the CI comment heading are both read from README | a typed-in verdict surviving a change to either string |
 | every CPU figure the `/audit/coverage/` table prints is still a phrase in `COMPILED.md` | the one hand-shaped table drifting away from the file its caption names |
 | the audit scratchpad row count is quoted from the source | the severity spread losing the denominator it came from |
+| port registry vs module files | a slug in `registry.example.json` with no module, or a module no slug reaches |
+| port module headers | a module that no longer states its upstream and its summary |
+| PACKAGE-PORTS.md vs module files | a slug the doc names that does not exist on disk |
+| Laravel surfaces vs kernel modules | a surface row pointing at a missing module or an empty export set |
+| package fleet table vs entries | a cluster summary drifting from its per-package lines |
+| package entries vs verdicts | an entry with no verdict token |
 
 The first two construct checks are per-row rather than tally-based on purpose: tallies can agree
 while two rows are swapped. The audit table's own build column and per-row batch are compared and

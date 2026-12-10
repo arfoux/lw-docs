@@ -41,7 +41,7 @@ const phases = [
 const tiers = [
   { name: 'static', icon: 'file', value: '0 invocations', y: 136 },
   { name: 'snapshot', icon: 'camera', value: 'prerendered', y: 192 },
-  { name: 'compiled', icon: 'bolt', value: 'p95 ≤ 5 ms', y: 248, focal: true },
+  { name: 'compiled', icon: 'bolt', value: '5 / 41 ms', y: 248, focal: true },
   { name: 'port', icon: 'plug', value: 'hand-written', y: 304 },
 ];
 ---
@@ -156,7 +156,7 @@ const tiers = [
     </li>
     <li>
       <span class="pl-m">cloudflare workers</span>
-      <span class="pl-m2">dist/worker.mjs → static, snapshot, compiled p95 ≤ 5 ms, port</span>
+      <span class="pl-m2">dist/worker.mjs → static, snapshot, compiled (5 / 41 ms CPU), port</span>
     </li>
   </ol>
 

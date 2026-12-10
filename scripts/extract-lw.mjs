@@ -273,19 +273,39 @@ const featureSectionRows = (() => {
   });
 })();
 
-// --------------------------------------------- README "Compiles today" tables
+// ------------------------------------------ README capability and refusals
+//
+// The 0.5.2 README rewrite replaced the old `| Area | What's supported | Proof |`
+// and `| Construct | Why | Escape hatch |` tables with a two-column `| Area |
+// Today |` table plus a `### What it does not do` bullet list. The old parsers
+// matched nothing and published empty arrays, which the gaps page rendered as a
+// legitimate "0 rows"; the checks below now fail the build on an empty read.
 
-const supported = tableAfter(readmeLines, /^\|\s*Area\s*\|\s*What's supported\s*\|\s*Proof\s*\|/).map((cells) => ({
+const areas = tableAfter(readmeLines, /^\|\s*Area\s*\|\s*Today\s*\|/).map((cells) => ({
   area: plain(cells[0]),
-  what: plain(cells[1]),
-  proof: plain(cells[2]),
+  today: plain(cells[1]),
 }));
 
-const failsLoud = tableAfter(readmeLines, /^\|\s*Construct\s*\|\s*Why\s*\|\s*Escape hatch\s*\|/).map((cells) => ({
-  construct: plain(cells[0]),
-  why: plain(cells[1]),
-  escape: plain(cells[2]),
-}));
+// The bullets are `- **Lead.** body`, wrapped over several lines. Continuation
+// lines are indented, so they are folded into the bullet they belong to.
+const nonGoals = (() => {
+  const start = readmeLines.findIndex((line) => /^###\s+What it does not do\b/.test(line));
+  if (start === -1) return [];
+  const rows = [];
+  for (let i = start + 1; i < readmeLines.length; i++) {
+    const line = readmeLines[i];
+    if (/^#{2,3}\s/.test(line)) break;
+    const bullet = line.match(/^- \*\*(.+?)\*\*\s*(.*)$/);
+    if (bullet) {
+      rows.push({ title: plain(bullet[1]).replace(/\.$/, ''), why: plain(bullet[2]) });
+      continue;
+    }
+    if (rows.length && /^\s+\S/.test(line)) {
+      rows[rows.length - 1].why = plain(`${rows[rows.length - 1].why} ${line}`);
+    }
+  }
+  return rows;
+})();
 
 // ------------------------------------------------------------ cross-checks
 
@@ -324,7 +344,9 @@ const ledgerRows = tableAfter(playbookLines, /^\|\s*#\s*\|\s*area\s*\|\s*saran\s
 });
 const corrections = tableAfter(playbookLines, /^\|\s*hal\s*\|\s*putusan\s*\|\s*tanggal\s*\|/).map((cells) => ({
   ruling: firstToken(cells[1]),
-  date: cleanCell(cells[2]),
+  // One G.4 row omits its date cell; the ruling still stands, so the date is
+  // published as absent rather than crashing the build on `undefined`.
+  date: cleanCell(cells[2] ?? '') || null,
 }));
 const severity = (playbookLines.find((l) => l.includes('sebaran severity'))?.match(/P1≈(\d+)\s*·\s*P2≈(\d+)\s*·\s*P3≈(\d+)\s*·\s*INFO≈(\d+)/) || [])
   .slice(1)
@@ -766,6 +788,16 @@ const checks = [
     detail: `README ${JSON.stringify(declaredCounts.docs)}, MAP rows ${docsTotals.pages}`,
   },
   {
+    name: 'the README capability table is read whole (one row per area)',
+    ok: areas.length >= 5 && areas.every((row) => row.area && row.today),
+    detail: `${areas.length} area rows`,
+  },
+  {
+    name: 'the README non-goals list is read whole',
+    ok: nonGoals.length >= 3 && nonGoals.every((row) => row.title && row.why),
+    detail: `${nonGoals.length} bullets`,
+  },
+  {
     name: 'the verdict strings README publishes are read, not restated',
     ok: verdictBadge.length > 0 && verdictHeading.length > 0,
     detail: `badge "${verdictBadge}", CI heading "${verdictHeading}"`,
@@ -880,8 +912,8 @@ const report = {
   constructs,
   docsPages,
   features: featureRows,
-  supported,
-  failsLoud,
+  areas,
+  nonGoals,
   packages: { clusters: packageClusters, entries: packageEntries, totals: packageTotals },
   ports,
   portDoc,
