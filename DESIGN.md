@@ -63,7 +63,7 @@ word beside it.
 `Dial: ENERGY 3 / RHYTHM 3 / MOTION 2` for the landing, `ENERGY 2 / RHYTHM 3 / MOTION 1` for
 the audit.
 
-- The landing's hero figure runs a short loop — about three seconds — showing the pipeline:
+- The landing's pipeline figure — now in the mechanism section, not the hero — runs a short loop — about three seconds — showing the pipeline:
   source units enter the build, the scan sweeps the phases, packets cross to the Worker. The
   former edge ring pulse is gone: a ring around the endpoint read as a glow, not a mechanism.
   It is compositor-only (`opacity`, `transform`), never a layout property.
@@ -81,19 +81,23 @@ the audit.
    build check; on the product surface every figure quoted is one the audit already verifies,
    and the page says which. Reason: the audited project's own rule is that a hand-typed count
    is a bug.
-2. **Show the mechanism before the promise.** The landing leads with the pipeline and the CPU
-   budget, not with adjectives. Reason: the reader's question is "how can this possibly work",
-   and the honest answer is a diagram plus measured numbers.
+2. **Show the mechanism before the promise.** The landing leads with the build's own verdict
+   output and the CPU budget, not with adjectives; the pipeline follows in the mechanism
+   section. Reason: the reader's question is "how can this possibly work", and the honest answer
+   is a terminal transcript plus measured numbers.
 3. **State the refusals as prominently as the support.** The landing has a section for what
    fails loud and a section for what the verdict does not claim. Reason: a toolchain that
    fails the build is only trustworthy if it says where it stops.
 4. **Tables are the primary medium for lists of facts**, not cards. Cards are used where each
    item is a *concept* (the four serving tiers, the six documentation areas); tables where the
    items are comparable rows.
-5. **Interactive elements earn their place.** The landing has two: copy-the-install-command and
-   the theme toggle. The audit has the census filter and grid. Everything else is a link.
-6. **One figure per idea.** The landing has exactly two visuals — the pipeline and the budget —
-   and no section repeats another's layout.
+5. **Interactive elements earn their place.** The landing has three: copy-the-install-command,
+   the theme toggle, and the verdict explorer (search a construct, see its verdict and the
+   compiler's own reason). The third exists because the product's core claim *is* a per-construct
+   verdict; everything else is a link. The audit has the census filter and grid.
+6. **One figure per idea.** The landing's visuals are the terminal verdict, the budget chart, the
+   pipeline, and the two boundary figures (request path, limits wall); no section repeats
+   another's layout. The explorer is a data surface, not a figure.
 
 ## Diagram system
 
