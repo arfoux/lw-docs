@@ -6,6 +6,8 @@
 //
 // The SVG is decorative (`aria-hidden`); the <figcaption> is the accessible description,
 // so the meaning survives with the image gone.
+import { headline, playbook } from '../lib/report.js';
+
 const NODE_H = 26;
 
 // Structural coordinates land on a 4px grid. Figures are written at optical sizes,
@@ -43,7 +45,7 @@ const FIGS = {
       label(0, 12, 'one worker, four ways to answer') +
       node(0, 22, 138, 'static', '0 invocations', 'f-node--ok') +
       node(0, 60, 138, 'snapshot', 'prerendered at build') +
-      node(162, 22, 138, 'compiled', 'p95 ≤ 5 ms') +
+      node(162, 22, 138, 'compiled', '5 / 41 ms') +
       node(162, 60, 138, 'port', 'your JavaScript', 'f-node--warn') +
       `<path class="f-edge" d="M138 35h24"/>` +
       `<path class="f-edge" d="M138 73h24"/>` +
@@ -250,17 +252,17 @@ const FIGS = {
   'verdict-scale': {
     w: 300,
     h: 132,
-    caption: '105 documentation pages split four ways: what runs, what runs with a declared trade, what needs a port, and what is not applicable at the edge.',
+    caption: `${headline.docs.pages} documentation pages split four ways: what runs, what runs with a declared trade, what needs a port, and what is not applicable at the edge.`,
     body:
-      label(0, 12, '105 doc pages, one verdict each') +
+      label(0, 12, `${headline.docs.pages} doc pages, one verdict each`) +
       (() => {
         const bands = [
-          ['runs', 15, 'f-seg--a'],
-          ['gap', 59, 'f-seg--b'],
-          ['port', 5, 'f-seg--c'],
-          ['n/a', 26, 'f-seg--d'],
+          ['runs', headline.docs.fits, 'f-seg--a'],
+          ['gap', headline.docs.soft, 'f-seg--b'],
+          ['port', headline.docs.hard, 'f-seg--c'],
+          ['n/a', headline.docs['not-applicable'], 'f-seg--d'],
         ];
-        const scale = 296 / 105;
+        const scale = 296 / headline.docs.pages;
         let x = 0;
         const bar = bands.map(([name, count, cls]) => {
           const w = count * scale;
@@ -282,17 +284,18 @@ const FIGS = {
 
   'status-tally': {
     w: 300,
-    h: 108,
-    caption: 'The suggestion ledger, by status: 14 still open, 5 closed, 1 marked for a fix — all 20 rows carry a source line.',
+    h: 136,
+    caption: `The suggestion ledger, by status: ${playbook.statuses.OPEN} still open, ${playbook.statuses.DONE} closed, ${playbook.statuses.FIX} marked for a fix, ${playbook.statuses.TOLAK} rejected — ${playbook.counts.ledger} rows in the working note.`,
     body:
       label(0, 12, 'the ledger, by status') +
       (() => {
         const rows = [
-          ['OPEN', 14, 'f-seg--b'],
-          ['DONE', 5, 'f-seg--a'],
-          ['FIX', 1, 'f-seg--c'],
+          ['OPEN', playbook.statuses.OPEN, 'f-seg--b'],
+          ['DONE', playbook.statuses.DONE, 'f-seg--a'],
+          ['FIX', playbook.statuses.FIX, 'f-seg--c'],
+          ['TOLAK', playbook.statuses.TOLAK, 'f-seg--d'],
         ];
-        const scale = 200 / 14;
+        const scale = 200 / Math.max(...rows.map(([, count]) => count));
         return rows.map(([name, count, cls], i) => {
           const y = 28 + i * 26;
           const w = Math.max(6, count * scale);
@@ -303,23 +306,23 @@ const FIGS = {
           );
         }).join('');
       })() +
-      label(0, 102, '20 suggestions, every one with a cited file:line', 'f-l--muted'),
+      label(0, 130, `${playbook.counts.ledger} suggestions, ${playbook.citing} with a cited file:line`, 'f-l--muted'),
   },
 
   'severity-stack': {
     w: 300,
     h: 126,
-    caption: 'Severity concentrates at the bottom: 224 of 399 rows are P3 notes, 10 are P1.',
+    caption: `Severity concentrates at the bottom: ${playbook.severity.P3} of ${playbook.severity.P1 + playbook.severity.P2 + playbook.severity.P3 + playbook.severity.INFO} rows are P3 notes, ${playbook.severity.P1} are P1.`,
     body:
-      label(0, 12, 'one scratchpad, 399 severity rows') +
+      label(0, 12, `one scratchpad, ${playbook.severity.P1 + playbook.severity.P2 + playbook.severity.P3 + playbook.severity.INFO} severity rows`) +
       (() => {
         const bands = [
-          ['P1', 10, 'f-seg--c'],
-          ['P2', 72, 'f-seg--b'],
-          ['P3', 224, 'f-seg--a'],
-          ['INFO', 93, 'f-seg--d'],
+          ['P1', playbook.severity.P1, 'f-seg--c'],
+          ['P2', playbook.severity.P2, 'f-seg--b'],
+          ['P3', playbook.severity.P3, 'f-seg--a'],
+          ['INFO', playbook.severity.INFO, 'f-seg--d'],
         ];
-        const scale = 296 / 399;
+        const scale = 296 / (playbook.severity.P1 + playbook.severity.P2 + playbook.severity.P3 + playbook.severity.INFO);
         let x = 0;
         const bar = bands.map(([name, count, cls]) => {
           const w = count * scale;

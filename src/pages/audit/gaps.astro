@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Stat from '../../components/Stat.astro';
 import MiniFig from '../../components/MiniFig.astro';
-import { number, headline, failsLoud, constructs, docsPages } from '../../lib/report.js';
+import { number, headline, nonGoals, constructs, docsPages } from '../../lib/report.js';
 
 const byBatch = constructs
   .filter((row) => row.verdict === 'fails-loud')
@@ -18,7 +18,7 @@ const trades = docsPages.filter((row) => row.klass === 'soft');
 
 <Base
   title="Gaps — laravel-workers audit"
-  description={`The ${number(headline.constructs.failsLoud)} constructs that refuse to compile, the ${number(walls.length)} platform walls, and the escape hatch for each.`}
+  description={`The ${number(headline.constructs.failsLoud)} constructs that refuse to compile, the ${number(walls.length)} platform walls, and what the README rules out.`}
   provenance
 >
   <section class="section shell">
@@ -38,25 +38,24 @@ const trades = docsPages.filter((row) => row.klass === 'soft');
       <Stat count={headline.constructs.failsLoud} label="constructs fail the build" verdict="fails-loud" />
       <Stat count={walls.length} label="documentation pages that are a platform wall" verdict="fails-loud" />
       <Stat count={trades.length} label="pages that fit with a documented trade" verdict="documented" />
-      <Stat count={failsLoud.length} label="rows in the README escapes table" verdict="documented" />
+      <Stat count={nonGoals.length} label="rows in the README's out-of-scope list" verdict="documented" />
     </div>
 
     <div class="section-head">
       <div>
-        <p class="eyebrow">the published table</p>
-        <h2>What refuses, and the way through</h2>
+        <p class="eyebrow">the published list</p>
+        <h2>What the README rules out</h2>
       </div>
-      <p>Quoted from the escapes table in <code>README.md</code>: the construct, why it refuses, and the documented alternative.</p>
+      <p>Quoted from the <code>### What it does not do</code> list in <code>README.md</code>: each item and the reason the project gives for it.</p>
     </div>
 
     <ul class="list">
-      {failsLoud.map((row) => (
+      {nonGoals.map((row) => (
         <li>
           <div class="list__head">
-            <span class="list__title">{row.construct}</span>
+            <span class="list__title">{row.title}</span>
           </div>
           <p class="small">{row.why}</p>
-          <p class="small muted">escape hatch: {row.escape}</p>
         </li>
       ))}
     </ul>

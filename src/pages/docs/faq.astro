@@ -1,6 +1,7 @@
 ---
 import Docs from '../../layouts/Docs.astro';
 import { site } from '../../data/site.js';
+import { headline } from '../../lib/report.js';
 
 const faq = [
   {
@@ -41,7 +42,7 @@ const faq = [
   },
   {
     q: 'How do I know the numbers on this site are true?',
-    a: 'The audit is generated from the repository: 118 constructs with a verdict, 47 of which compile, and every one of the 105 Laravel documentation pages mapped. Each figure carries the file and commit it came from; the build fails when the source moves.',
+    a: `The audit is generated from the repository: ${headline.constructs.audited} constructs with a verdict, ${headline.constructs.compiles} of which compile, and every one of the ${headline.docs.pages} Laravel documentation pages mapped. Each figure carries the file and commit it came from; the build fails when the source moves.`,
   },
 ];
 ---

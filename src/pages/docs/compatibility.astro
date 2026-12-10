@@ -22,7 +22,7 @@ const featureCounts = Object.fromEntries(order.map((klass) => [klass, features.f
   title="Compatibility"
   description="Every Laravel documentation page and every construct the audit covers, with the verdict the project gives it."
   slug="compatibility"
-  lead="Two tables, both generated from the repository: 105 Laravel documentation pages and the 49-row feature map behind them. A construct without a verdict is a gap, and gaps are build-blocking."
+  lead={`Two tables, both generated from the repository: ${headline.docs.pages} Laravel documentation pages and the ${features.length}-row feature map behind them. A construct without a verdict is a gap, and gaps are build-blocking.`}
   source={`docs/READINESS.md, MAP.md §5 — extracted from repository ${site.audited.repo} at ${site.audited.head} (v${site.audited.version})`}
 >
   <h2 id="legend">Reading the verdicts</h2>

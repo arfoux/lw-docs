@@ -4,14 +4,14 @@ import { number } from '../lib/report.js';
 // A census block: a proportional meter plus one square per row, for any list of
 // rows that carries a verdict. Purely presentational; the numbers come from the
 // caller's rows.
-const { constructs: rows, title, caption = null, restLabel = 'unclassified' } = Astro.props;
+const { constructs: rows, title, caption = null, restLabel = 'unclassified', labels = { compiles: 'compile', 'fails-loud': 'fail loud', documented: 'documented' } } = Astro.props;
 const order = ['compiles', 'fails-loud', 'documented'];
 const tally = Object.fromEntries(order.map((verdict) => [verdict, rows.filter((row) => row.verdict === verdict).length]));
 const rest = rows.length - order.reduce((sum, verdict) => sum + tally[verdict], 0);
 const summary = [
-  `${tally.compiles} compile`,
-  `${tally['fails-loud']} fail loud`,
-  `${tally.documented} documented`,
+  `${tally.compiles} ${labels.compiles}`,
+  `${tally['fails-loud']} ${labels['fails-loud']}`,
+  `${tally.documented} ${labels.documented}`,
   ...(rest > 0 ? [`${rest} ${restLabel}`] : []),
 ].join(' · ');
 ---

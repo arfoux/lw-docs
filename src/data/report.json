@@ -1,29 +1,29 @@
 {
- "generatedAt": "2026-12-02T16:37:37.982Z",
+ "generatedAt": "2026-12-10T20:00:09.104Z",
  "generator": "scripts/extract-lw.mjs",
  "auditedRepo": {
   "name": "arfoux/laravel-workers",
   "path": "../laravel-workers",
-  "head": "e1e49233a6efb61363203e1e89ace383c962c47a",
+  "head": "21f2d1b8c7e3ec679b5d9ee177b1662ae9266bc9",
   "dirtyFiles": 0,
   "version": "0.5.2",
   "files": [
    {
     "path": "README.md",
-    "sha256": "9e421a1036c325a3",
-    "bytes": 13196,
+    "sha256": "f056285cb5908cab",
+    "bytes": 11496,
     "tracked": true
    },
    {
     "path": "MAP.md",
-    "sha256": "376f9d9c6010f04d",
-    "bytes": 142168,
+    "sha256": "3d210ced7e55cdcb",
+    "bytes": 142753,
     "tracked": true
    },
    {
     "path": "COMPILED.md",
-    "sha256": "c7c9e9b843d4c542",
-    "bytes": 129025,
+    "sha256": "2e52cd3f975df06c",
+    "bytes": 129039,
     "tracked": true
    },
    {
@@ -34,14 +34,14 @@
    },
    {
     "path": "package.json",
-    "sha256": "6a5cad87c33df5ff",
-    "bytes": 3448,
+    "sha256": "576aa78d0999c487",
+    "bytes": 3382,
     "tracked": true
    },
    {
     "path": "notes/PLAYBOOK.local.md",
-    "sha256": "fa5cd6f63e23c19c",
-    "bytes": 659855,
+    "sha256": "f55bde843732f414",
+    "bytes": 678467,
     "tracked": false
    },
    {
@@ -72,11 +72,11 @@
    "cases": 55
   },
   "docs": {
-   "pages": 105,
+   "pages": 108,
    "fits": 15,
    "soft": 59,
-   "hard": 5,
-   "not-applicable": 26,
+   "hard": 6,
+   "not-applicable": 28,
    "planned": 13,
    "blank": 0
   },
@@ -96,8 +96,8 @@
     "cases": 55
    },
    "docs": {
-    "withVerdict": 105,
-    "pages": 105
+    "withVerdict": 108,
+    "pages": 108
    }
   },
   "verdict": {
@@ -1422,16 +1422,28 @@
  ],
  "docsPages": [
   {
+   "page": "agent-kit",
+   "klass": "not-applicable",
+   "planned": null,
+   "note": "dev tooling: agent scaffolding/installer (the runtime half is ai-sdk + mcp)"
+  },
+  {
    "page": "ai",
    "klass": "not-applicable",
    "planned": null,
    "note": "dev tooling (Boost/AI guidelines)"
   },
   {
+   "page": "ai-getting-started",
+   "klass": "not-applicable",
+   "planned": null,
+   "note": "meta overview: points at ai-sdk / mcp / agent-kit, no surface of its own"
+  },
+  {
    "page": "ai-sdk",
    "klass": "soft",
    "planned": "ph3",
-   "note": "HTTP + streaming via fetch fits"
+   "note": "HTTP + streaming via fetch fits (non-streaming generate() ported; SSE is not)"
   },
   {
    "page": "artisan",
@@ -1540,6 +1552,12 @@
    "klass": "soft",
    "planned": null,
    "note": "M10/M17/M22/M23/M28: GET/POST/PUT/PATCH/DELETE actions compiled (one handler per verb); \\->validate() + flash (M19); edirect()->intended() + session regen/invalidate (M20); FormRequests, Cache/Hash/Storage facades, class constants and Eloquent writes compile (M23/M28); the route-model binding compiles (M40: show(Post $post) fetches the model from the segment); pagination + Eloquent relations still a port; fail-loud LW002 (unsupported construct) / LW003; REQUEST_CALL synced to kernel (#2: date removed, str added)"
+  },
+  {
+   "page": "converse",
+   "klass": "hard",
+   "planned": null,
+   "note": "no module: a bot runtime needs a queue consumer + long-lived connections; padanan = webhook routes + the telegram/slack/discord notification ports"
   },
   {
    "page": "csrf",
@@ -1653,7 +1671,7 @@
    "page": "filesystem",
    "klass": "soft",
    "planned": null,
-   "note": "wired (M28/M30): Storage:: → R2 when bound, else the D1 blob store (lw_blobs); the default disk compiles (Storage::disk('local') is that same store, M39b), a named disk needs a bucket of its own (LW002: R2 asks for a credit card); file_exists/public_path stay build-only (no local FS); the upload compiles (M40 part 5): the multipart body is parsed at the edge, the file object + store()/storeAs() answer Laravel's values (the file rule and the size rules in kilobytes work), the content type of a file (finfo) fails loud. Tiers: free plan first (D1 blob store, 1,5 MB/objek, tanpa kartu) → R2 kalau app butuh (disk bernama / objek besar; R2 minta kartu kredit) → paid plan hanya kalau free path memang tak cukup (keputusan operator; tak ada construct yang diblokir karena free plan kecil, build hanya berhenti kalau edge tak bisa menjawab seperti PHP)"
+   "note": "wired (M28/M30): Storage:: → R2 when bound, else the D1 blob store (lw_blobs); the default disk compiles (Storage::disk('local') is that same store, M39b), a named disk needs a bucket of its own (LW002: R2 asks for a credit card); file_exists/public_path stay build-only (no local FS); the upload compiles (M40 part 5): the multipart body is parsed at the edge, the file object + store()/storeAs() answer Laravel's values (the file rule and the size rules in kilobytes work), the content type of a file (finfo) fails loud. Tiers: free plan first (D1 blob store, 1.5 MB per object, no card) → R2 when the app needs it (a named disk / a large object; R2 asks for a payment method) → paid plan only when the free path genuinely is not enough (an operator decision; no construct is blocked because the free plan is small, the build stops only when the edge cannot answer the way PHP does)"
   },
   {
    "page": "folio",
@@ -2446,8 +2464,62 @@
    "plan": "F"
   }
  ],
- "supported": [],
- "failsLoud": [],
+ "areas": [
+  {
+   "area": "Blade",
+   "today": "layouts, sections, includes, conditionals, loops, @switch, ternary/??, e(), __(), casts, the 55-case corpus matches expectations captured from PHP 8.3 (npm run test:corpus); live parity against a real app is npm run test:shadow"
+  },
+  {
+   "area": "Router",
+   "today": "{param}/{param?}, a param inside a segment, domains, ->where(), fallback, redirects, auto OPTIONS, 405 with the app's error view, ValidatePathEncoding → 400 before routing. In Laravel 13 {param*} is literal text, not a catch-all"
+  },
+  {
+   "area": "Controllers",
+   "today": "GET/POST/PUT/PATCH/DELETE, class-method resolution, simple Request/FormRequest injection, response()/json(), redirect()->intended(), session rotation, class constants"
+  },
+  {
+   "area": "Eloquent + D1",
+   "today": "find/where/orderBy + first/get/count/pluck, hasMany/belongsTo from the compiled model dump (hasOne works in the kernel but is not dumped yet), create/updateOrCreate/firstOrCreate, fillable + mutators + casts, refresh/increment, soft deletes, route-model binding; query builder with joins, aggregates, upsert, D1-safe parameter binding"
+  },
+  {
+   "area": "Auth + session",
+   "today": "SessionGuard (attempt/login/logout/remember/recaller), EloquentUserProvider, BcryptHasher ($2y$ parity), remember-me rotation, auth/guest/auth.basic, flash data + CSRF, ThrottleRequests over the D1 cache"
+  },
+  {
+   "area": "Validation",
+   "today": "the compiled rule surface incl. unique/exists over D1 (single database), pipe-safe regex, nullable/sometimes/bail, Laravel 13 messages; several server-dependent rules are refused rather than approximated"
+  },
+  {
+   "area": "Framework bits",
+   "today": "Gate/policies compiled at build time, Event::dispatch (listeners compiled, synchronous), paginate() → byte-identical Tailwind links, Mail::to()->send(), the schedule dumped to dist/cron.json"
+  }
+ ],
+ "nonGoals": [
+  {
+   "title": "No queue worker",
+   "why": "Queue::push() fails the build; the schedule side   (dist/cron.json + the scheduled handler) is compiled and does run. A queue consumer   is yours to write."
+  },
+  {
+   "title": "Prerendered pages are prerendered against an empty table",
+   "why": "A snapshot that reads rows   the build has never seen looks like the page with no data, run it against real data   after the schema apply, or route it explicitly."
+  },
+  {
+   "title": "Storage depth is a plan decision",
+   "why": "The default disk is the D1 blob store (1.5 MB per   object, no card). A named disk or a large object means R2."
+  },
+  {
+   "title": "Livewire is out of v1",
+   "why": "Installed-Livewire apps still build (guarded morph payloads   are stripped), but no Livewire endpoint is claimed."
+  },
+  {
+   "title": "Some ports have recorded runtime gaps",
+   "why": "the AI SDK's SSE stream and MCP over   STDIO/SSE among them; [docs/PACKAGE-PORTS.md](docs/PACKAGE-PORTS.md) names each one."
+  },
+  {
+   "title": "CPU numbers are probe numbers, not your app",
+   "why": "The measured   5 ms CPU p50 / 41 ms p95 come from the dedicated lw-cpu-probe worker reading the   platform's own cpuTime ([COMPILED.md](COMPILED.md) §0 “Free-plan budget”), not from a benchmark   of your app or of the demo. npm run gate:cpu reproduces it and needs a logged-in   wrangler."
+  }
+ ],
  "packages": {
   "clusters": [
    {
@@ -5596,17 +5668,27 @@
   {
    "name": "the MAP coverage index has no blank verdict",
    "ok": true,
-   "detail": "105 rows, 0 blank"
+   "detail": "108 rows, 0 blank"
   },
   {
    "name": "the MAP tally line matches the classes parsed from its own table",
    "ok": true,
-   "detail": "MAP tally [15,59,5,26], parsed 15/59/5/26"
+   "detail": "MAP tally [15,59,6,28], parsed 15/59/6/28"
   },
   {
    "name": "the README docs counter matches the MAP coverage index row count",
    "ok": true,
-   "detail": "README {\"withVerdict\":105,\"pages\":105}, MAP rows 105"
+   "detail": "README {\"withVerdict\":108,\"pages\":108}, MAP rows 108"
+  },
+  {
+   "name": "the README capability table is read whole (one row per area)",
+   "ok": true,
+   "detail": "7 area rows"
+  },
+  {
+   "name": "the README non-goals list is read whole",
+   "ok": true,
+   "detail": "6 bullets"
   },
   {
    "name": "the verdict strings README publishes are read, not restated",

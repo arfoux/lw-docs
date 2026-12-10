@@ -3,6 +3,7 @@ import Docs from '../../layouts/Docs.astro';
 import Code from '../../components/Code.astro';
 import MiniFig from '../../components/MiniFig.astro';
 import { site } from '../../data/site.js';
+import { headline } from '../../lib/report.js';
 
 const refusal = `READINESS: DOES NOT RUN
   the edge cannot serve this (1):
@@ -98,7 +99,7 @@ const refusal = `READINESS: DOES NOT RUN
     <table>
       <thead><tr><th scope="col">resource</th><th scope="col">free plan</th><th scope="col">what it means</th></tr></thead>
       <tbody>
-        <tr><th scope="row">CPU per request</th><td class="mono">10 ms</td><td>the compiled handler budget is p95 ≤ 5 ms; enforcement is softer than the docs (a per-isolate rollover bank)</td></tr>
+        <tr><th scope="row">CPU per request</th><td class="mono">10 ms</td><td>the measured page-like load is p50 5 ms / p95 41 ms; a path over 10 ms is kept off per-page routes, and enforcement is softer than the docs (a per-isolate rollover bank)</td></tr>
         <tr><th scope="row">requests</th><td class="mono">100k / day</td><td>static assets do not count</td></tr>
         <tr><th scope="row">subrequests</th><td class="mono">50 / request</td><td>the reason eager loading and query counts matter</td></tr>
         <tr><th scope="row">D1 writes / reads</th><td class="mono">100k / 5M per day</td><td>cookie sessions write zero rows; throttle only where it is needed</td></tr>
@@ -124,6 +125,6 @@ const refusal = `READINESS: DOES NOT RUN
   <ul>
     <li><strong>Time:</strong> the compiled rung answers dates in UTC (the Workers timezone) while Laravel uses <code>config('app.timezone')</code>. An app with a non-UTC timezone gets different dates at the edge — documented, not hidden.</li>
     <li><strong>Empty-database prerender:</strong> as above, snapshots are as-of-build.</li>
-    <li><strong>Local-only pages:</strong> 26 of the 105 Laravel documentation pages describe tooling that is not part of a deployed app (Artisan, Dusk, Sail, Telescope, Horizon dashboards). The <a href="/audit/coverage/">coverage table</a> names all of them.</li>
+    <li><strong>Local-only pages:</strong> {headline.docs['not-applicable']} of the {headline.docs.pages} Laravel documentation pages describe tooling that is not part of a deployed app (Artisan, Dusk, Sail, Telescope, Horizon dashboards). The <a href="/audit/coverage/">coverage table</a> names all of them.</li>
   </ul>
 </Docs>
