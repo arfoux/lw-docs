@@ -1,0 +1,230 @@
+---
+import { number, VERDICT_LABEL } from '../lib/report.js';
+
+const { sample, counts } = Astro.props;
+const kind = (verdict) => (verdict === 'compiles' ? 'runs' : verdict === 'fails-loud' ? 'no' : 'gaps');
+const total = counts.audited;
+---
+
+<section class="sec sec--tight" id="verdicts">
+  <div class="shell">
+    <div class="sec__head">
+      <p class="eyebrow">the verdict</p>
+      <h2>Will your app compile? Pick a construct.</h2>
+      <p>
+        Every construct in the audit has exactly one verdict. Search the {number(total)} rows, or
+        filter by what the build does with them — the PHP shown is the code the audit compiled, the
+        reason is the compiler's own.
+      </p>
+    </div>
+
+    <div class="explorer" data-explorer data-src="/constructs.json">
+      <div class="explorer__bar">
+        <label class="explorer__search">
+          <span class="small muted">search</span>
+          <input type="search" data-q placeholder="queue, paginate, gate, component…" autocomplete="off" />
+        </label>
+        <div class="explorer__filters" role="group" aria-label="Filter by verdict">
+          <button type="button" data-filter="all" aria-pressed="true">all <span class="mono">{number(total)}</span></button>
+          <button type="button" data-filter="compiles" aria-pressed="false">compiles <span class="mono">{number(counts.compiles)}</span></button>
+          <button type="button" data-filter="fails-loud" aria-pressed="false">fails loud <span class="mono">{number(counts.failsLoud)}</span></button>
+          <button type="button" data-filter="documented" aria-pressed="false">documented <span class="mono">{number(counts.documented)}</span></button>
+        </div>
+      </div>
+
+      <div class="explorer__grid">
+        <div class="explorer__listwrap">
+          <ul class="explorer__list" data-list aria-label="Constructs">
+            <li>
+              <button type="button" class="explorer__item" data-id={sample.id} aria-current="true">
+                <span class="dot" data-verdict={sample.verdict} aria-hidden="true"></span>
+                <span>{sample.label}</span>
+              </button>
+            </li>
+          </ul>
+          <p class="explorer__more small muted" data-more hidden></p>
+        </div>
+
+        <div class="explorer__detail" data-detail aria-live="polite">
+          <div class="explorer__head">
+            <span class="dot" data-verdict={sample.verdict} aria-hidden="true"></span>
+            <h3>{sample.label}</h3>
+            <span class="v" data-k={kind(sample.verdict)}>{VERDICT_LABEL[sample.verdict]}</span>
+          </div>
+
+          {sample.use && (
+            <div class="code">
+              <div class="code__head"><span>the PHP</span><span>input</span></div>
+              <pre><code>{sample.use}</code></pre>
+            </div>
+          )}
+
+          {sample.reason && (
+            <p class="small"><strong>why it stops: </strong>{sample.reason}</p>
+          )}
+
+          {sample.note && <p class="small muted">{sample.note}</p>}
+          <p class="small muted mono">
+            batch {sample.batch}{sample.code ? ` · ${sample.code}` : ''}
+          </p>
+        </div>
+      </div>
+
+      <p class="small muted explorer__foot">
+        Rows come from <span class="mono">src/data/report.json</span>, extracted from the audited
+        repository; nothing here is typed by hand. <a href="/audit/constructs/">The full census →</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  const root = document.querySelector('[data-explorer]');
+  if (root) {
+    const src = root.dataset.src;
+    const input = root.querySelector('[data-q]');
+    const list = root.querySelector('[data-list]');
+    const detail = root.querySelector('[data-detail]');
+    const more = root.querySelector('[data-more]');
+    const filters = [...root.querySelectorAll('[data-filter]')];
+    const LABEL = { compiles: 'compiles', 'fails-loud': 'fails loud', documented: 'documented' };
+    const KIND = { compiles: 'runs', 'fails-loud': 'no', documented: 'gaps' };
+
+    let rows = [];
+    let filter = 'all';
+    let term = '';
+    let current = null;
+
+    const el = (tag, cls, text) => {
+      const node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (text != null) node.textContent = text;
+      return node;
+    };
+
+    const dot = (verdict) => {
+      const node = el('span', 'dot');
+      node.dataset.verdict = verdict;
+      node.setAttribute('aria-hidden', 'true');
+      return node;
+    };
+
+    const code = (head, label, body) => {
+      const box = el('div', 'code');
+      const bar = el('div', 'code__head');
+      bar.append(el('span', null, head), el('span', null, label));
+      const pre = el('pre');
+      pre.append(el('code', null, body));
+      box.append(bar, pre);
+      return box;
+    };
+
+    function show(row) {
+      current = row;
+      detail.replaceChildren();
+
+      const head = el('div', 'explorer__head');
+      head.append(dot(row.verdict), el('h3', null, row.label));
+      const badge = el('span', 'v', LABEL[row.verdict]);
+      badge.dataset.k = KIND[row.verdict];
+      head.append(badge);
+      detail.append(head);
+
+      if (row.use) detail.append(code('the PHP', 'input', row.use));
+
+      if (row.reason) {
+        const why = el('p', 'small');
+        why.append(el('strong', null, 'why it stops: '), document.createTextNode(row.reason));
+        detail.append(why);
+      }
+
+      if (row.note) detail.append(el('p', 'small muted', row.note));
+
+      detail.append(
+        el('p', 'small muted mono', `batch ${row.batch}${row.code ? ` · ${row.code}` : ''}`),
+      );
+
+      for (const item of list.querySelectorAll('[data-id]')) {
+        if (item.dataset.id === row.id) item.setAttribute('aria-current', 'true');
+        else item.removeAttribute('aria-current');
+      }
+    }
+
+    function draw() {
+      const matches = rows.filter((row) => {
+        if (filter !== 'all' && row.verdict !== filter) return false;
+        if (!term) return true;
+        return `${row.label} ${row.use ?? ''} ${row.note ?? ''}`.toLowerCase().includes(term);
+      });
+
+      list.replaceChildren();
+      if (!matches.length) {
+        const empty = el('li', 'explorer__empty small muted', 'No construct matches that filter.');
+        list.append(empty);
+        more.hidden = true;
+        return;
+      }
+
+      for (const row of matches.slice(0, 40)) {
+        const li = el('li');
+        const button = el('button', 'explorer__item');
+        button.type = 'button';
+        button.dataset.id = row.id;
+        if (current && row.id === current.id) button.setAttribute('aria-current', 'true');
+        button.append(dot(row.verdict), el('span', null, row.label));
+        li.append(button);
+        list.append(li);
+      }
+
+      more.hidden = matches.length <= 40;
+      more.textContent = matches.length > 40 ? `showing 40 of ${matches.length}` : '';
+    }
+
+    input?.addEventListener('input', () => {
+      term = input.value.trim().toLowerCase();
+      draw();
+    });
+
+    for (const button of filters) {
+      button.addEventListener('click', () => {
+        filter = button.dataset.filter;
+        for (const other of filters) other.setAttribute('aria-pressed', String(other === button));
+        draw();
+      });
+    }
+
+    list.addEventListener('click', (event) => {
+      const button = event.target.closest('button[data-id]');
+      if (!button) return;
+      const row = rows.find((item) => item.id === button.dataset.id);
+      if (row) show(row);
+    });
+
+    const load = async () => {
+      try {
+        const response = await fetch(src);
+        if (!response.ok) throw new Error(String(response.status));
+        rows = await response.json();
+        if (!Array.isArray(rows) || !rows.length) throw new Error('empty');
+        current = rows.find((row) => row.verdict === 'fails-loud' && row.reason) ?? rows[0];
+        draw();
+        show(current);
+      } catch {
+        more.hidden = false;
+        more.textContent = 'The full list could not load; the example above still applies.';
+      }
+    };
+
+    if ('IntersectionObserver' in window) {
+      const watcher = new IntersectionObserver((entries, observer) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          load();
+        }
+      }, { rootMargin: '400px' });
+      watcher.observe(root);
+    } else {
+      load();
+    }
+  }
+</script>
